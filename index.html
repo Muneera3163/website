@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Investment Banking Academy Bangalore</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f7fa;
+      color: #333;
+    }
+
+    header {
+      background: #002244;
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.2em;
+    }
+
+    header p {
+      margin: 5px 0;
+      font-style: italic;
+    }
+
+    nav {
+      background: #003366;
+      padding: 12px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 8px;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 12px;
+      border-radius: 5px;
+    }
+
+    nav a:hover {
+      background: #005599;
+      color: #fffdd0;
+    }
+
+    section {
+      padding: 40px 20px;
+      background-color: white;
+      margin: 20px;
+      border-radius: 10px;
+      scroll-margin-top: 80px; /* prevents sticky nav from covering anchors */
+    }
+
+    h2 {
+      color: #002244;
+      margin-bottom: 15px;
+      border-left: 5px solid #003366;
+      padding-left: 10px;
+    }
+
+    ul {
+      list-style-type: disc;
+      margin-left: 25px;
+    }
+
+    .team-member, .crt-program {
+      background: #eef2f7;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+    }
+
+    .team-member img, .crt-program img {
+      width: 100px;
+      height: 100px;
+      border-radius: 10px;
+      margin-right: 15px;
+      object-fit: cover;
+    }
+
+    .placement-list {
+      columns: 2;
+      -webkit-columns: 2;
+      -moz-columns: 2;
+    }
+
+    /* CRT gallery grid */
+    .crt-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .crt-gallery img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .crt-gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      padding-top: 80px;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background: rgba(0,0,0,0.9);
+    }
+
+    .lightbox-content {
+      display: block;
+      margin: auto;
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 10px;
+    }
+
+    #caption {
+      text-align: center;
+      color: #fff;
+      padding: 10px;
+    }
+
+    .close {
+      position: absolute;
+      top: 30px;
+      right: 50px;
+      color: #fff;
+      font-size: 40px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      user-select: none;
+    }
+
+    .close:hover {
+      color: #ff4444;
+    }
+
+    /* Testimonial Slider */
+    .testimonial-slider {
+      position: relative;
+      overflow: hidden;
+      max-width: 900px;
+      margin: 10px auto 0 auto;
+      background: #eef2f7;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+    }
+
+    .testimonial-track {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+      will-change: transform;
+    }
+
+    .testimonial {
+      min-width: 100%;
+      box-sizing: border-box;
+      padding: 28px 22px 30px;
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .testimonial img {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      margin-bottom: 14px;
+      object-fit: cover;
+      border: 3px solid #003366;
+    }
+
+    .testimonial p {
+      font-style: italic;
+      margin: 6px 0 8px;
+      max-width: 680px;
+    }
+
+    .testimonial strong {
+      color: #002244;
+    }
+
+    .testi-arrow {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      line-height: 40px;
+      text-align: center;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.45);
+      color: #fff;
+      font-weight: bold;
+      font-size: 20px;
+      user-select: none;
+    }
+
+    .testi-arrow:hover { background: #003366; }
+    .testi-prev { left: 10px; }
+    .testi-next { right: 10px; }
+
+    .testi-dots {
+      text-align: center;
+      padding: 12px 0 16px;
+    }
+
+    .testi-dot {
+      cursor: pointer;
+      height: 10px;
+      width: 10px;
+      margin: 0 5px;
+      background-color: #bbb;
+      border-radius: 50%;
+      display: inline-block;
+      transition: background-color 0.3s;
+    }
+
+    .testi-dot.active, .testi-dot:hover {
+      background-color: #003366;
+    }
+
+    footer {
+      background: #002244;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      font-size: 0.9em;
+    }
+    .menu-toggle {
+  display: none;
+  font-size: 26px;
+  color: white;
+  cursor: pointer;
+  text-align: right;
+  padding: 5px 10px;
+}
+
+    /* @media (max-width: 768px) {
+      nav a {
+        display: block;
+        margin: 10px 0;
+      } */
+    @media (max-width: 768px) {
+
+  nav {
+    position: relative;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  nav a {
+    display: none;
+    width: 100%;
+    text-align: center;
+    margin: 8px 0;
+    padding: 10px;
+    background: #003366;
+  }
+
+  nav.active a {
+    display: block;
+  }   
+      .team-member, .crt-program {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .team-member img, .crt-program img {
+        margin-bottom: 10px;
+      }
+
+      .placement-list {
+        columns: 1;
+      }
+
+      .close { right: 20px; }
+    }
+    .company-boxes {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+}
+
+.company-boxes {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 18px;
+}
+
+.company-boxes li {
+  background: linear-gradient(135deg, #ffffff, #f4f7fa);
+  padding: 16px 12px;
+  text-align: center;
+  border-radius: 10px;
+  font-weight: 600;
+  color: #002244;
+  position: relative;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+  border: 1px solid #e2e8f0;
+  transition: all 0.25s ease;
+}
+
+/* Left accent bar */
+.company-boxes li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 5px;
+  background: linear-gradient(180deg, #003366, #005599);
+  border-radius: 10px 0 0 10px;
+}
+
+/* Hover effect */
+.company-boxes li:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
+  background: linear-gradient(135deg, #ffffff, #eef4fb);
+}
+.course-cards {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.course-cards li {
+  background: linear-gradient(180deg, #f8fbff, #eef4fb);
+  padding: 18px 14px;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: 500;
+  color: #003366;
+  border: 1px solid #d6e2f0;
+  box-shadow: 0 10px 28px rgba(0, 51, 102, 0.18);
+  transition: all 0.25s ease;
+}
+
+/* Soft hover glow */
+.course-cards li:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0, 51, 102, 0.28);
+  background: linear-gradient(180deg, #ffffff, #e8f1fb);
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Investment Banking Academy (IBA) - Bangalore</h1>
+    <p>College to Corporate</p>
+    <p><em>"To empower aspiring finance professionals with the knowledge, skills, and ethical foundation necessary to lead and innovate in the dynamic world of investment banking."</em></p>
+  </header>
+
+  <nav>
+    <div class="menu-toggle">☰</div>
+    <a href="#about">About Us</a>
+    <a href="#courses">Courses Offered</a>
+    <a href="#focus">IBA Focus</a>
+    <a href="#crt">CRT Program</a>
+    <a href="#placements">Placements</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#team">Team</a>
+    <a href="#registration">Registration</a>
+    <a href="#contact">Contact</a>
+ 
+
+  </nav>
+
+  <section id="about">
+    <h2>About Us</h2>
+    <p>The Investment Banking Academy (IBA) is dedicated to equipping job aspirants with practical exposure and the necessary skill sets to thrive in the rapidly evolving financial industry. Recognizing the dynamic nature of the sector, IBA emphasizes skill development across various corporate domains.</p>
+    <p>The academy comprises a team of experts with global experience from esteemed organizations such as JP Morgan, SSB, BNP Paribas, HSBC, and other leading corporates. This diverse expertise ensures that the training provided is aligned with international best practices and real-world corporate operations.</p>
+    <p>IBA's curriculum is designed to bridge the gap between academic knowledge and industry requirements, focusing on areas like financial modeling, mergers and acquisitions, capital markets, and risk management. By integrating practical case studies and hands-on projects, IBA prepares candidates to meet the challenges of the investment banking sector effectively.</p>
+  </section>
+
+  <section id="courses">
+    <h2>We Offer</h2>
+    <ul class="course-cards">
+      <li>Core Financial Concepts</li>
+      <li>Basic Accounting</li>
+      <li>Financial System & IB – Overview</li>
+      <li>Investment Banking Fundamentals</li>
+      <li>Capital Markets – Overview & Equities</li>
+      <li>Fixed Income Money/Debt Markets</li>
+      <li>Money Market</li>
+      <li>Derivatives</li>
+      <li>Risk Management</li>
+      <li>Asset Management</li>
+      <li>Overview on DEMAT / Trading / Savings Account</li>
+      <li>Fund Accounting</li>
+      <li>Foreign Exchange</li>
+      <li>Trade Life Cycle (TLC)</li>
+      <li>Corporate Actions</li>
+      <li>Trade Settlements</li>
+      <li>Cash & Collateral Management</li>
+      <li>Reference Data Management</li>
+      <li>Reconciliations</li>
+      <li>Anti-Money Laundering & Know Your Customer (AML - KYC)</li>
+      <li>Account Payable & Receivable</li>
+      <li>Business Analysis Skills</li>
+      <li>Soft Skills</li>
+      <li>Practical Applications & Case Studies</li>
+      <li>Mock Interview</li>
+    </ul>
+  </section>
+
+  <section id="focus">
+    <h2>IBA Focus</h2>
+    <ul>
+      <li>Certification in Investment Banking Operations</li>
+      <li>Strategic training of Corporate operation as per specialization</li>
+      <li>Practical experience with real-time illustrations</li>
+      <li>Interview cracking skills and mock interviews</li>
+      <li>Soft skills training</li>
+      <li>Resume preparation and email writing</li>
+    </ul>
+  </section>
+
+  <!-- CRT PROGRAM SECTION -->
+  <section id="crt">
+    <h2>CRT Program (Campus Recruitment Training)</h2>
+    <p>Our CRT Program is designed to help students enhance employability skills and successfully crack campus placements.</p>
+
+    <!-- CRT Highlights -->
+    <div class="crt-program">
+      <img src="images/IB Operations.jpg" alt=" IB & Aptitude Training">
+      <div>
+        <strong>Investment banking Operations & Aptitude,Reasoning</strong><br>
+        Focus on IB Operations quantitative, logical reasoning, and problem-solving skills.
+      </div>
+    </div>
+    <div class="crt-program">
+      <img src="images/communication.jpg" alt="Communication Skills">
+      <div>
+        <strong>Communication & Soft Skills</strong><br>
+        Improve spoken English, presentation, and group discussion skills.
+      </div>
+    </div>
+    <div class="crt-program">
+      <img src="images/interview.jpg" alt="Interview Skills">
+      <div>
+        <strong>Interview Preparation</strong><br>
+        Mock interviews, HR rounds, and resume building workshops.
+      </div>
+    </div>
+
+    <!-- CRT Gallery -->
+    <h3 style="margin-top:30px; color:#003366;">CRT Activities Gallery</h3>
+    <div class="crt-gallery">
+      <img src="images/crt1.jpg" alt="CRT Activity 1">
+      <img src="images/crt2.jpg" alt="CRT Activity 2">
+      <img src="images/crt3.jpg" alt="CRT Activity 3">
+      <img src="images/CRT4.jpg" alt="CRT Activity 4">
+      <img src="images/CRT5.jpg" alt="CRT Activity 5">
+      <img src="images/CRT6.jpg" alt="CRT Activity 6">
+      <img src="images/CRT7.jpg" alt="CRT Activity 7">
+      <img src="images/CRT8.jpg" alt="CRT Activity 8">
+      <img src="images/CRT9.jpg" alt="CRT Activity 9">
+      <img src="images/CRT10.jpg" alt="CRT Activity 10">
+    </div>
+  </section>
+
+  </section> -->
+  <section id="placements">
+    <h2>Placements</h2>
+    <p>Many students who have completed investment banking courses have successfully secured positions at leading global financial institutions:</p>
+    <div class="placement-list">
+      <ul class="company-boxes">
+        <li>JP Morgan</li>
+        <li>Deutsche Bank</li>
+        <li>Goldman Sachs</li>
+        <li>Citi Group</li>
+        <li>Morgan Stanley</li>
+        <li>BNP Paribas</li>
+        <li>Wells Fargo</li>
+        <li>HSBC</li>
+        <li>Cognizant</li>
+        <li>TCS</li>
+        <li>Fidelity</li>
+        <li>ANZ</li>
+        <li>Vyapar</li>
+        <li>Omega Healthcare</li>
+        <li>Genpact</li>
+        <li>Mphasis</li>
+        <li>STP Investment</li>
+        <li>Atyeti</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS SECTION (Slider) -->
+  <section id="testimonials">
+    <h2>Testimonials</h2>
+
+    <div class="testimonial-slider" aria-label="Student testimonials">
+      <div class="testimonial-track" id="testimonialTrack">
+        <div class="testimonial" role="group" aria-roledescription="slide" aria-label="1 of 4">
+          <img src="images/student1.jpg" alt="K Thanuja">
+          <p>“The trainers provided invaluable mentorship and guidance, helping me clearly define my career goals and develop the skills I needed to achieve them.”</p>
+          <strong>- K Thanuja</strong>
+        </div>
+        <div class="testimonial" role="group" aria-roledescription="slide" aria-label="2 of 4">
+          <img src="images/student2.jpg" alt="K Jagapathi Babu">
+          <p> “My journey with IBA has been truly transformative. It all began with a call from Prabhakar Sir shortly after I completed my MBA—a call that became a turning point in my career. He introduced me to the world of Investment Banking and conveyed its importance and potential in such an inspiring way that I was immediately drawn to it.
+Joining the Investment Banking course at IBA gave me the opportunity to learn from exceptional mentors, particularly Noor Sir and Shaik Sir. Their vast experience, combined with their deep understanding of the challenges faced by freshers, made them outstanding guides. They knew how to support us, instill confidence, and shape our learning journey step by step.
+In the beginning, my friends and I struggled with clarity on several concepts. But the faculty at IBA ensured that no one felt left behind. They patiently addressed our doubts, provided individual attention, and continuously encouraged us. That personalized mentorship and genuine care made all the difference.
+When I received my offer letter from ATYETI, I was overwhelmed with joy—a moment that words could hardly capture. It was a proud milestone, reflecting not only my efforts but also the unwavering support and guidance I received from IBA.
+Thanks to IBA, I have not only gained strong domain knowledge but also developed the confidence and professionalism to take on real-world challenges.”</p>
+          <strong>- K Jagapathi Babu</strong>
+        </div>
+        <div class="testimonial" role="group" aria-roledescription="slide" aria-label="3 of 4">
+          <img src="images/student3.jpg" alt="A S GANESH">
+          <p> “It was a great experience learning from such amazing experts, and a wonderful opportunity to gain in-depth knowledge of the subject.”</p>
+          <strong>- A S GANESH"</strong>
+        </div>
+        <div class="testimonial" role="group" aria-roledescription="slide" aria-label="4 of 4">
+          <img src="images/student4.jpg" alt="Student Feedback">
+          <p>“This is a great platform where you can achieve a good position in investment banking. It is especially useful for B.Com and BBA students.”</p>
+          <strong>- Student Feedback</strong>
+        </div>
+      </div>
+
+      <!-- Arrows -->
+      <button class="testi-arrow testi-prev" id="testiPrev" aria-label="Previous testimonial" type="button">&#10094;</button>
+      <button class="testi-arrow testi-next" id="testiNext" aria-label="Next testimonial" type="button">&#10095;</button>
+
+      <!-- Dots -->
+      <div class="testi-dots" id="testiDots" aria-label="Testimonial navigation">
+        <span class="testi-dot active" data-index="0" aria-label="Go to testimonial 1" role="button" tabindex="0"></span>
+        <span class="testi-dot" data-index="1" aria-label="Go to testimonial 2" role="button" tabindex="0"></span>
+        <span class="testi-dot" data-index="2" aria-label="Go to testimonial 3" role="button" tabindex="0"></span>
+        <span class="testi-dot" data-index="3" aria-label="Go to testimonial 4" role="button" tabindex="0"></span>
+      </div>
+    </div>
+  </section>
+
+   <section id="team">
+    <h2>Team</h2>
+    <div class="team-member">
+      <img src="images/shaikshavali.jpg" alt="Shaikshavali">
+      <div>
+        <strong>Shaikshavali</strong><br>
+        Investment banking operations specialist(Working in MNC)
+      </div>
+    </div>
+    <div class="team-member">
+      <img src="images/prabhakar_reddy.jpg" alt="Prabhakar Reddy">
+      <div>
+        <strong>Prabhakar Reddy</strong><br>
+        Investment banking operations specialist (Working in MNC)
+      </div>
+    </div>
+    <!-- <div class="team-member">
+      <img src="images/nurbhasha.jpg" alt="Nurbhasha">
+      <div>
+        <strong>Nurbhasha</strong><br>
+        Director, Morgan stanley
+      </div>
+    </div> -->
+  </section>
+
+  <section id="registration">
+  <h2>Student Registration</h2>
+
+  <p>
+    Ready to begin your career in Investment Banking?  
+    Register now and our team will contact you with course details, fees, and upcoming batch schedules.
+  </p>
+
+  <div style="margin-top: 30px; text-align: center;">
+    <a
+      href="https://docs.google.com/forms/d/e/1FAIpQLSeIMNk_4nfG-P9H0Heqn2_j8eD45u_8a0NU5DJjcbnfiEVeTw/viewform?usp=header"
+      target="_blank"
+      style="
+        display: inline-block;
+        background: #003366;
+        color: white;
+        padding: 15px 35px;
+        font-size: 18px;
+        font-weight: bold;
+        text-decoration: none;
+        border-radius: 8px;
+      "
+    >
+      Register Here
+    </a>
+  </div>
+</section>
+<section id="contact">
+    <h2>Contact Us</h2>
+    <p><strong>Phone:</strong> +91 83740 72017, +91 92938 08143, +91 99081 70286</p>
+    <p><strong>Email:</strong> investmentbankingacademy.iba@gmail.com</p>
+    <p><strong>Address:</strong> Medahalli, Bangalore - 49</p>
+  </section>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Investment Banking Academy Bangalore. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <span class="close" aria-label="Close">&times;</span>
+    <img class="lightbox-content" id="lightbox-img" alt="CRT preview">
+    <div id="caption"></div>
+  </div>
+
+  <script>
+    // ---------- Utility: Current Year ----------
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ---------- Lightbox for CRT gallery ----------
+    (function initLightbox(){
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightbox-img");
+      const captionText = document.getElementById("caption");
+      const closeBtn = document.querySelector(".close");
+
+      document.querySelectorAll(".crt-gallery img").forEach(img => {
+        img.addEventListener("click", () => {
+          lightbox.style.display = "block";
+          lightbox.setAttribute('aria-hidden', 'false');
+          lightboxImg.src = img.src;
+          captionText.textContent = img.alt || '';
+        });
+      });
+
+      function closeLightbox() {
+        lightbox.style.display = "none";
+        lightbox.setAttribute('aria-hidden', 'true');
+        lightboxImg.src = "";
+      }
+
+      closeBtn.addEventListener("click", closeLightbox);
+
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lightbox.style.display === "block") closeLightbox();
+      });
+    })();
+
+    // ---------- Testimonials Slider ----------
+    (function initTestimonials(){
+      const track = document.getElementById('testimonialTrack');
+      const slides = track.querySelectorAll('.testimonial');
+      const prevBtn = document.getElementById('testiPrev');
+      const nextBtn = document.getElementById('testiNext');
+      const dotsWrap = document.getElementById('testiDots');
+      const dots = dotsWrap.querySelectorAll('.testi-dot');
+
+      let index = 0;
+      let autoTimer = null;
+      const slideCount = slides.length;
+
+      function setActiveDot(i){
+        dots.forEach(d => d.classList.remove('active'));
+        if (dots[i]) dots[i].classList.add('active');
+      }
+
+      function showSlide(i){
+        index = (i + slideCount) % slideCount;
+        track.style.transform = 'translateX(' + (-index * 100) + '%)';
+        setActiveDot(index);
+      }
+
+      function next(){ showSlide(index + 1); }
+      function prev(){ showSlide(index - 1); }
+
+      // Auto-rotate every 5s, pauses on hover
+      function startAuto(){
+        stopAuto();
+        autoTimer = setInterval(next, 5000);
+      }
+      function stopAuto(){
+        if (autoTimer) clearInterval(autoTimer);
+        autoTimer = null;
+      }
+
+      // Events
+      nextBtn.addEventListener('click', () => { next(); startAuto(); });
+      prevBtn.addEventListener('click', () => { prev(); startAuto(); });
+
+      dots.forEach(dot => {
+        dot.addEventListener('click', () => {
+          const i = parseInt(dot.getAttribute('data-index'), 10);
+          showSlide(i);
+          startAuto();
+        });
+        dot.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            const i = parseInt(dot.getAttribute('data-index'), 10);
+            showSlide(i);
+            startAuto();
+          }
+        });
+      });
+
+      // Pause on hover
+      const slider = document.querySelector('.testimonial-slider');
+      slider.addEventListener('mouseenter', stopAuto);
+      slider.addEventListener('mouseleave', startAuto);
+
+      // Init
+      showSlide(0);
+      startAuto();
+
+      // Make it robust if fonts/images load later (ensures correct width)
+      window.addEventListener('resize', () => showSlide(index));
+    })();
+    const toggle = document.querySelector(".menu-toggle");
+    const nav = document.querySelector("nav");
+
+    toggle.addEventListener("click", () => {
+    nav.classList.toggle("active");
+    });
+  </script>
+</body>
+</html>
